@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blaze Mechanics - Auto & Moto Specialists</title>
+    <style>
+        :root {
+            --primary-color: #ff4500; /* Blaze Orange */
+            --dark-bg: #121212;
+            --card-bg: #1e1e1e;
+            --text-light: #f5f5f5;
+            --text-secondary: #a0a0a0;
+            --border-color: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background-color: var(--card-bg);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- General Section Styling --- */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .grid {
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(rgba(18, 18, 18, 0.8), rgba(18, 18, 18, 0.8)), url('https://images.unsplash.com/photo-1553974066-039b3a7b39a3?auto=format&fit=crop&w=1400&q=80');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            padding: 8rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--white);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin: 1rem 0 2rem;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #cc3700;
+        }
+
+        /* --- Service, Pricing, & Review Cards --- */
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .card .icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card .price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 1rem 0;
+        }
+
+        .card .price-note {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .review-card p {
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .review-card .author {
+            font-weight: 700;
+            margin-top: 1rem;
+            color: var(--primary-color);
+        }
+
+        /* --- Contact & Support Section --- */
+        #contact-form {
+            display: grid;
+            gap: 1.5rem;
+            max-width: 800px;
+            margin: 2rem auto 0;
+        }
+
+        #contact-form input,
+        #contact-form textarea,
+        #contact-form select {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .form-response {
+            text-align: center;
+            padding: 3rem;
+            border: 1px dashed var(--primary-color);
+            border-radius: 5px;
+        }
+        
+        /* --- Footer --- */
+        footer {
+            background-color: var(--card-bg);
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        footer p { margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Blaze Mechanics</div>
+        <nav>
+            <a href="#services">Services</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Automate, Shine, & Repair</h1>
+                <p>Your one-stop shop for motorcycle starlights, elite car detailing, and expert auto repair.</p>
+                <a href="#contact" class="btn">Get a Free Quote</a>
+            </div>
+        </section>
+        
+        <section id="services">
+            <div class="container">
+                <h2>Our Premier Services</h2>
+                <p class="section-subtitle">We combine artistry with mechanical expertise to deliver unmatched quality for your vehicle.</p>
+                <div class="grid">
+                    <div class="card">
+                        <div class="icon">🏍️</div>
+                        <h3>Motorcycle Starlights</h3>
+                        <p>Automated, app-controlled starlight pagers and headliners for a custom look that stands out, day or night.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon">✨</div>
+                        <h3>Elite Car Detailing</h3>
+                        <p>Meticulous interior and exterior detailing, paint correction, and ceramic coating to restore that showroom shine.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon">🔧</div>
+                        <h3>Expert Car Repair</h3>
+                        <p>Comprehensive diagnostics, routine maintenance, and complex mechanical fixes. We handle it all with precision.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing">
+            <div class="container">
+                <h2>Transparent Pricing</h2>
+                <p class="section-subtitle">No surprises. We offer competitive rates for premium work. Final price depends on vehicle and specific needs.</p>
+                <div class="grid">
+                    <div class="card">
+                        <h3>Starlight Pagers</h3>
+                        <div class="price">$450+</div>
+                        <p class="price-note">Based on kit complexity and motorcycle model.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Full Detailing</h3>
+                        <div class="price">$300+</div>
+                        <p class="price-note">For interior & exterior packages. Ceramic coating is extra.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Repair Diagnostics</h3>
+                        <div class="price">$80</div>
+                        <p class="price-note">Fee is waived if you proceed with the recommended repair.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="reviews">
+            <div class="container">
+                <h2>What Our Customers Say</h2>
+                <p class="section-subtitle">Our reputation is built on results and trust. Here's what people are saying about Blaze Mechanics.</p>
+                <div class="grid">
+                    <div class="review-card">
+                        <p>"The starlight kit on my bike is insane! Victor and Robinson are true artists. The app control is seamless. Worth every penny."</p>
+                        <div class="author">- Alex R.</div>
+                    </div>
+                    <div class="review-card">
+                        <p>"My 5-year-old car looks better than the day I bought it. The attention to detail is incredible. I'll be back for sure."</p>
+                        <div class="author">- Maria G.</div>
+                    </div>
+                    <div class="review-card">
+                        <p>"Finally found a mechanic I can trust. Rob diagnosed an issue two other shops missed and fixed it for a fair price. Blaze is my new go-to."</p>
+                        <div class="author">- David Chen</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <h2>Customer Support & Contact</h2>
+                <p class="section-subtitle">Ready to transform your ride? Have a question? Reach out to us. We're here to help.</p>
+                <div id="contact-form-container">
+                    <form id="contact-form">
+                        <input type="text" id="name" name="name" placeholder="Your Full Name" required>
+                        <input type="email" id="email" name="email" placeholder="Your Email Address" required>
+                        <select id="service" name="service" required>
+                            <option value="">-- Select a Service --</option>
+                            <option value="Starlights">Motorcycle Starlights</option>
+                            <option value="Detailing">Car Detailing</option>
+                            <option value="Repair">Car Repair</option>
+                            <option value="Other">Other Question</option>
+                        </select>
+                        <textarea id="message" name="message" rows="5" placeholder="Tell us about your vehicle and what you need..." required></textarea>
+                        <button type="submit" class="btn">Send Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Owned & Operated by Victor Santiago & Robinson Peralta</p>
+            <p>&copy; 2026 Blaze Mechanics. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const formContainer = document.getElementById('contact-form-container');
+        const form = document.getElementById('contact-form');
+        
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            
+            formContainer.innerHTML = `
+                <div class="form-response">
+                    <h3>Thank You, ${name}!</h3>
+                    <p>Your message has been sent. We will review it and get back to you within 24 hours.</p>
+                </div>
+            `;
+        });
+    </script>
+
+</body>
+</html>
